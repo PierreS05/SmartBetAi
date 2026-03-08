@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartBet AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>⚽ SmartBet AI</h1>
+
+<button onclick="loadMatches()">Charger les matchs du jour</button>
+
+<div id="matches"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

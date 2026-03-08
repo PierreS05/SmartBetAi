@@ -1,0 +1,49 @@
+// Fonction factorielle
+function factorial(n){
+  if(n==0) return 1;
+  return n * factorial(n-1);
+}
+
+// Fonction Poisson
+function poisson(lambda,k){
+  return (Math.pow(lambda,k) * Math.exp(-lambda)) / factorial(k);
+}
+
+// Calcul des probabilités pour un match
+function matchProba(lambdaHome,lambdaAway){
+  let home=0, draw=0, away=0;
+  for(let i=0;i<=5;i++){
+    for(let j=0;j<=5;j++){
+      let p = poisson(lambdaHome,i) * poisson(lambdaAway,j);
+      if(i>j) home+=p;
+      else if(i==j) draw+=p;
+      else away+=p;
+    }
+  }
+  return {home, draw, away};
+}
+
+// Charger les matchs
+function loadMatches(){
+  let container = document.getElementById("matches");
+  container.innerHTML = "";
+
+  // Matchs exemples avec λ fictifs (remplacés plus tard par vrais calculs)
+  let matches=[
+    {home:"PSG",away:"Real Madrid",lambdaH:1.8,lambdaA:1.3},
+    {home:"Lyon",away:"Manchester City",lambdaH:1.4,lambdaA:1.7},
+    {home:"Bayern",away:"Dortmund",lambdaH:1.9,lambdaA:1.2},
+    {home:"Juventus",away:"Barcelona",lambdaH:1.5,lambdaA:1.5}
+  ];
+
+  matches.forEach(match=>{
+    let proba = matchProba(match.lambdaH, match.lambdaA);
+    let div = document.createElement("div");
+    div.className = "match";
+    div.innerHTML = `<b>${match.home} vs ${match.away}</b><br>
+                     1 : ${(proba.home*100).toFixed(1)} %<br>
+                     N : ${(proba.draw*100).toFixed(1)} %<br>
+                     2 : ${(proba.away*100).toFixed(1)} %`;
+    container.appendChild(div);
+  });
+}
